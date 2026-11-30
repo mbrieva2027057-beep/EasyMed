@@ -13,13 +13,24 @@ const app = express();
 app.use(cors());
 app.use(express.json());
     app.post("/appointments", (req, res) => {
-     
         const {
         appointmentDate,
         notes
     } = req.body;
-    console.log(req.body);
-    res.send("Appointment Received");
+        db.query(
+        `INSERT INTO appointments
+        (user_id, appointment_date, notes)
+        VALUES (?, ?, ?)`,
+        [1, appointmentDate, notes],
+        (err, result) => {
+            if (err) {
+            console.log(err);
+            return res.status(500).send("Database Error");
+            }
+            console.log("APPOINTMENT CREATED");
+            res.send("Appointment Created");
+        }
+    );
 });
 app.post("/Login", (req, res) => {
 

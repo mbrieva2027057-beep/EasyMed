@@ -16,6 +16,9 @@ import { useState } from "react";
         },
         body: JSON.stringify(appointmentData)
         });
+            const result = await response.text();
+
+    console.log(result);
 
     };
      
@@ -45,6 +48,8 @@ import { useState } from "react";
         <button onClick={handleAppointment}>
         Add Appointment
         </button>
+        <br />
+        <br />
         <button onClick={() => setPage("home")}>
         Back
         </button>
