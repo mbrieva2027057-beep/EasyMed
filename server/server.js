@@ -32,6 +32,7 @@ app.use(express.json());
         }
     );
 });
+
 app.post("/Login", (req, res) => {
 
     const { email, password } = req.body;
@@ -91,7 +92,22 @@ app.post("/register", (req, res) => {
         }
     );
 });
+app.get("/appointments", (req, res) => {
 
+    db.query(
+        "SELECT * FROM appointments",
+        (err, results) => {
+
+            if (err) {
+                console.log(err);
+                return res.status(500).send("Database Error");
+            }
+
+            res.json(results);
+        }
+    );
+
+});
 app.listen(5000, () => {
     console.log("Server running on port 5000");
 });
