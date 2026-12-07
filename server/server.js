@@ -108,6 +108,22 @@ app.get("/appointments", (req, res) => {
     );
 
 });
+app.get("/physicians", (req, res) => {
+     
+    db.query(
+        "SELECT * FROM physicians",
+        (err, results) => {
+         
+            if (err) {
+                console.log(err);
+                return res.status(500).send("Database Error");
+            }
+         
+        res.json(results);
+        }
+    );
+     
+});
 app.listen(5000, () => {
     console.log("Server running on port 5000");
 });
