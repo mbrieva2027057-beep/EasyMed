@@ -124,6 +124,80 @@ app.get("/physicians", (req, res) => {
     );
      
 });
+    app.post("/physician-register", (req, res) => {
+         
+        const {
+            firstName,
+            lastName,
+            email,
+            password,
+            phoneNumber,
+            address,
+            specialty
+        } = req.body;
+         
+        db.query(
+            `INSERT INTO users
+            (
+            first_name,
+            last_name,
+            email,
+            password,
+            physician_status
+            )
+            VALUES (?, ?, ?, ?, ?)`,
+            [
+                firstName,
+                lastName,
+                email,
+                password,
+                true
+            ],
+             
+            (err, result) => {
+                 
+                if (err) {
+                    console.log(err);
+                    return res.status(500).send(
+                        "User Insert Error"
+                    );
+                }
+                const userId = result.insertId;
+ 
+                db.query(
+                    `INSERT INTO physicians
+                    (
+                    user_id,
+                    phone,
+                    address,
+                    specialty
+                    )
+                    VALUES (?, ?, ?, ?)`,
+                    [
+                        userId,
+                        phoneNumber,
+                        address,
+                        specialty
+                    ],
+                     
+                    (err, result) => {
+                         
+                        if (err) {
+                            console.log(err);
+                            return res.status(500).send(
+                                "Physician Insert Error"
+                            );
+                        }
+                         
+                        res.send(
+                            "Physician Registered"
+                        );
+                    }
+                );
+            }
+        );
+         
+});
 app.listen(5000, () => {
     console.log("Server running on port 5000");
 });

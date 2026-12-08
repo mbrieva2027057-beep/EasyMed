@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 
-function Register({goToLogin}) {
+function Register({goToLogin,goToPhysicianRegister}) {
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -91,6 +91,17 @@ function Register({goToLogin}) {
     <button onClick={goToLogin}>
         Go to login
     </button>
+
+
+    <br />
+    <br />
+
+
+    <p>If you are a physician, please create a physician account.</p>
+    <button onClick={goToPhysicianRegister}>
+        Create Physician Account
+    </button>
+
     </div>
     );
 }
