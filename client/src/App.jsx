@@ -8,6 +8,8 @@ import Home from "./pages/Home";
 import Calendar from "./pages/Calendar";
 import PhysicianRegister from "./pages/PhysicianRegister";
 import Profile from "./pages/Profile";
+import PhysiciansPage from "./pages/PhysicianPage";
+import PatientLookup from "./pages/PatientLookup";
 
 function App() {
    
@@ -50,9 +52,10 @@ if (!loggedIn) {
    
   if (page === "calendar") {
     return (
-    <Calendar
+      <Calendar
     setPage={setPage}
-    />
+    user={user}
+  />
     );
   }
   if (page === "profile") {
@@ -61,7 +64,25 @@ if (!loggedIn) {
     setPage={setPage}
     userEmail={user?.email}
 />
+
 );
+}
+if (page === "PhysicianPage") {
+  return (
+    <PhysiciansPage
+      setPage={setPage}
+      user={user}
+    />
+  );
+}
+
+if (page === "PatientLookup") {
+  return (
+    <PatientLookup
+      setPage={setPage}
+      user={user}
+    />
+  );
 }
    
     return (

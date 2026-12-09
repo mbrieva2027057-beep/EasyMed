@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
  
-function Physicians({ setPage }) {
+function PhysicianPage({ setPage }) {
     const [physicians, setPhysicians] = useState([]);
      
     useEffect(() => {
@@ -39,4 +39,4 @@ function Physicians({ setPage }) {
     );
 }
  
-export default Physicians;
+export default PhysicianPage;
