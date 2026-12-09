@@ -1,9 +1,10 @@
 import { useState } from "react";
  
-function Login({ setLoggedIn, goToRegister, /*goToHome*/}) {
+function Login({ setLoggedIn, setIsPhysician, setUser, goToRegister}) {
  
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
+
  
         const handleLogin = async () => {
          
@@ -23,11 +24,16 @@ const [password, setPassword] = useState("");
         }
         );
          
-        const result = await response.text();
+        const result = await response.json();
         console.log(result);
-        if (result === "Login Successful") {
+        if (result.success) {
+
+            setIsPhysician(
+                result.physicianStatus
+            );
+            setUser(result.user);
             setLoggedIn(true);
-        }
+}
         
 
 
@@ -58,13 +64,13 @@ onChange={(e) => setPassword(e.target.value)}
 <br />
  
 <button onClick={handleLogin}>
-Login
+    Login
 </button>
 <br />
 <br />
 <p>Don't have an account?</p>
 <button onClick={goToRegister}>
-Go to register
+    Go to register
 </button>
 </div>
 );

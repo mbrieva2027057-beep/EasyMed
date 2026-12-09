@@ -21,16 +21,17 @@ function Register({goToLogin,goToPhysicianRegister}) {
     const response = await fetch(
         "http://localhost:5000/register",
         {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userData)
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(userData)
         }
     );
 
     console.log("Sent");    
-    const result = await response.text();
+    const result = await response.json();
+
     console.log(result);
 
     if (response.ok) {

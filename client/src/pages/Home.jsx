@@ -1,5 +1,10 @@
 import "./Home.css";
-function Home({ setPage, setLoggedIn }) {
+function Home({
+    user,
+    setPage,
+    setLoggedIn,
+    isPhysician
+}) {
     return (
         <div className="dashboard">
          
@@ -14,19 +19,32 @@ function Home({ setPage, setLoggedIn }) {
           <p>Manage appointments</p>
         </div>
          
-        <div className="tile"
-          onClick={() => setPage("PhysiciansPage")}>
-        <h2>Physicians</h2>
-        <p>View physician information</p>
+        <div className="tile">
+          
+          <h2>
+            {isPhysician ? "Patients" : "Physicians"}
+          </h2>
+           
+          <p>
+            {isPhysician
+              ? "View patient information"
+              : "View physician information"
+            }
+          </p>
+
         </div>
           
-        <div className="tile">
-            <h2>Profile</h2>
-            <p>Account Information</p>
+        <div
+          className="tile"
+          onClick={() => setPage("profile")}
+        >
+          <h2>Profile</h2>
+          <p>Account Information</p>
         </div>
         <button onClick={() => setLoggedIn(false)}>
           Logout
         </button>
+        <p>{user?.email}</p>
         </div>
          
         </div>

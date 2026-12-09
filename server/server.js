@@ -54,7 +54,11 @@ app.post("/Login", (req, res) => {
             const user = results[0];
 
             if (user.password === password) {
-                res.send("Login Successful");
+                res.json({
+                    success: true,
+                    physicianStatus: user.physician_status,
+                    user: user
+                });
             } else {
                 res.send("Incorrect Password");
             }
@@ -63,7 +67,11 @@ app.post("/Login", (req, res) => {
 });
 
 app.post("/register", (req, res) => {
-
+    const claimCode =
+        Math.random()
+        .toString(36)
+        .substring(2, 8)
+        .toUpperCase();
     const {
         firstName,
         lastName,
@@ -72,13 +80,13 @@ app.post("/register", (req, res) => {
     } = req.body;
 
     const sql = `
-        INSERT INTO users (first_name, last_name, email, password)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO users (first_name, last_name, email, password, claim_code, physician_status)
+        VALUES (?, ?, ?, ?, ?, false)
     `;
 
     db.query(
         sql,
-        [firstName, lastName, email, password],
+        [firstName, lastName, email, password, claimCode],
         (err, result) => {
 
             if (err) {
@@ -88,9 +96,10 @@ app.post("/register", (req, res) => {
 
             console.log("User registered successfully!");
 
-            res.status(201).send("Registration Successful");
         }
     );
+    res.json({claimCode: claimCode
+});
 });
 app.get("/appointments", (req, res) => {
 
@@ -125,7 +134,11 @@ app.get("/physicians", (req, res) => {
      
 });
     app.post("/physician-register", (req, res) => {
-         
+        const claimCode =
+            Math.random()
+            .toString(36)
+            .substring(2, 8)
+            .toUpperCase();
         const {
             firstName,
             lastName,
@@ -133,7 +146,8 @@ app.get("/physicians", (req, res) => {
             password,
             phoneNumber,
             address,
-            specialty
+            specialty,
+            officeName
         } = req.body;
          
         db.query(
@@ -143,15 +157,17 @@ app.get("/physicians", (req, res) => {
             last_name,
             email,
             password,
-            physician_status
+            physician_status,
+            claim_code
             )
-            VALUES (?, ?, ?, ?, ?)`,
+            VALUES (?, ?, ?, ?, ?, ?)`,
             [
                 firstName,
                 lastName,
                 email,
                 password,
-                true
+                true,
+                claimCode
             ],
              
             (err, result) => {
@@ -170,14 +186,16 @@ app.get("/physicians", (req, res) => {
                     user_id,
                     phone,
                     address,
-                    specialty
+                    specialty,
+                    officeName
                     )
-                    VALUES (?, ?, ?, ?)`,
+                    VALUES (?, ?, ?, ?, ?)`,
                     [
                         userId,
                         phoneNumber,
                         address,
-                        specialty
+                        specialty,
+                        officeName
                     ],
                      
                     (err, result) => {
@@ -197,6 +215,57 @@ app.get("/physicians", (req, res) => {
             }
         );
          
+});
+app.post("/profile", (req, res) => {
+
+    const { email } = req.body;
+
+    db.query(
+        `SELECT *
+         FROM users
+         WHERE email = ?`,
+        [email],
+
+        (err, userResults) => {
+
+            if (err) {
+                return res.status(500)
+                    .send("Database Error");
+            }
+
+            if (userResults.length === 0) {
+                return res.status(404)
+                    .send("User Not Found");
+            }
+
+            const user = userResults[0];
+
+            if (!user.physician_status) {
+                return res.json(user);
+            }
+
+            db.query(
+                `SELECT *
+                 FROM physicians
+                 WHERE user_id = ?`,
+                [user.user_id],
+
+                (err, physicianResults) => {
+
+                    if (err) {
+                        return res.status(500)
+                            .send("Database Error");
+                    }
+
+                    res.json({
+                        ...user,
+                        physician:
+                            physicianResults[0]
+                    });
+                }
+            );
+        }
+    );
 });
 app.listen(5000, () => {
     console.log("Server running on port 5000");

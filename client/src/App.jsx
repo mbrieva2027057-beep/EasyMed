@@ -7,20 +7,25 @@ import Register from "./pages/Register";
 import Home from "./pages/Home";
 import Calendar from "./pages/Calendar";
 import PhysicianRegister from "./pages/PhysicianRegister";
- 
+import Profile from "./pages/Profile";
+
 function App() {
    
   const [loggedIn, setLoggedIn] = useState(false);
   const [authPage, setAuthPage] = useState("login");
   const [page, setPage] = useState("home");
-   
+  const [isPhysician, setIsPhysician] = useState(false);
+  const [user, setUser] = useState(null);
+
 if (!loggedIn) {
    
   if (authPage === "login") {
     return (
       <Login
-      setLoggedIn={setLoggedIn}
-      goToRegister={() => setAuthPage("register")}
+        setLoggedIn={setLoggedIn}
+        setIsPhysician={setIsPhysician}
+        setUser={setUser}
+        goToRegister={() => setAuthPage("register")}
       />
     );
   }
@@ -50,12 +55,22 @@ if (!loggedIn) {
     />
     );
   }
+  if (page === "profile") {
+    return (
+    <Profile
+    setPage={setPage}
+    userEmail={user?.email}
+/>
+);
+}
    
     return (
     <Home
+    user={user}
+    isPhysician={isPhysician}
     setPage={setPage}
     setLoggedIn={setLoggedIn}
-    />
+/>
   );
 }
  
